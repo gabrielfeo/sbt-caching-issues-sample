@@ -5,3 +5,11 @@ lazy val `sbt-build-scan-quickstart` = (project in file("."))
       "org.scalameta" %% "munit" % "1.2.1" % Test
     )
   )
+
+ThisBuild / develocityConfiguration ~= { previous =>
+  previous
+    .withServer(
+      previous.server
+        .withUrl(url("https://ge.solutions-team.gradle.com"))
+    )
+}
