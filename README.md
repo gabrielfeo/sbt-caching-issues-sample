@@ -1,62 +1,36 @@
-# sbt Build Scan® quickstart
+# sbt Sample Caching Issues
 
-This is an example project that you can use to experience the [Build Scan® service of Develocity][gradle.com].
+A collection of self-contained sbt projects, each demonstrating a specific build cache issue that can be diagnosed using the [Develocity sbt plugin][manual]'s verbose cache logging.
 
-It is a small Scala project that has the [Develocity sbt plugin][manual] already applied.
+## Samples
 
-## Prerequisite
+| Sample | Cache issue | Affected task |
+|--------|-------------|---------------|
+| [`volatile-source-input/`](volatile-source-input/) | Generated source with timestamp changes compile cache key every build | `Compile / compile` |
+| [`volatile-test-config/`](volatile-test-config/) | Volatile JVM option injected into forked test process changes test cache key every session | `Test / test` |
+| [`require-clean-violation/`](require-clean-violation/) | Incremental compilation state prevents cache storage when `requireClean` is true (the default) | `Compile / compile` |
 
-sbt is expected to be installed. Please, follow [installing sbt](https://www.scala-sbt.org/1.x/docs/Setup.html) for instructions.
+Each sample includes a README with the problem description, reproduction steps, diagnosis workflow, and fix.
 
-This project is configured to use GraalVM CE 21.0.2 via [asdf](https://asdf-vm.com/), using the asdf identifier `graalvm-community-21.0.2`.
+## Prerequisites
 
-If you use asdf, install and activate the required Java version:
+- [sbt](https://www.scala-sbt.org/1.x/docs/Setup.html)
+- JDK 21+
+
+## Verbose Cache Logging
+
+All samples are designed to be diagnosed with verbose cache logging enabled:
 
 ```bash
-asdf plugin add java
-asdf install java graalvm-community-21.0.2
-asdf install
+cd <sample-dir>
+sbt -Ddevelocity.internal.cache.verbose=true \
+    -Ddevelocity.internal.cache.defaultLogLevel=info \
+    'clean; compile'
 ```
-
-## Create a Build Scan®
-
-Follow these simple steps to create and publish a Build Scan® on [scans.gradle.com][scans.gradle.com].
-
-1. Clone this project
-2. Run `sbt test`
-3. Agree to the [Terms of Use][terms-of-use] on the command line
-
-The build should end with something similar to:
-
-    Publishing build scan...
-    https://gradle.com/s/ria2s2x5oaazq
-
-Follow the link shown at the end of the build to view your Build Scan® on [scans.gradle.com][scans.gradle.com].
-
-## Experiment with build scans
-
-Create different kinds of build scans by locally modifying this quickstart project. Here are some ideas:
-
-- Edit `src/main/scala/example/Example.scala` to introduce compile errors
-- Edit `src/test/scala/example/ExampleTest.scala` to introduce test failures
-
-Alternatively, enable one of your own sbt builds to produce build scans by following the [step-by-step instructions](https://scans.gradle.com/#sbt).
-
-## Learn more
-
-Read the [Develocity sbt plugin User Manual][manual] to learn more about the Build Scan® service of Develocity and the Develocity sbt plugin.
-
-## Need help?
-
-Talk to us on the [Gradle forum][gradle-forum].
 
 ## License
 
-The sbt Build Scan® quickstart project is open-source software released under the [Apache 2.0 License][apache-license].
+This project is open-source software released under the [Apache 2.0 License][apache-license].
 
 [apache-license]: https://www.apache.org/licenses/LICENSE-2.0.html
 [manual]: https://docs.gradle.com/develocity/sbt-plugin
-[gradle.com]: https://www.gradle.com
-[terms-of-use]: https://gradle.com/help/legal-terms-of-use
-[scans.gradle.com]: https://scans.gradle.com
-[gradle-forum]: https://discuss.gradle.org/c/help-discuss/scans
