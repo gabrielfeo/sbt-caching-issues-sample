@@ -8,6 +8,16 @@ It is a small Scala project that has the [Develocity sbt plugin][manual] already
 
 sbt is expected to be installed. Please, follow [installing sbt](https://www.scala-sbt.org/1.x/docs/Setup.html) for instructions.
 
+This project is configured to use GraalVM CE 21.0.2 via [asdf](https://asdf-vm.com/), using the asdf identifier `graalvm-community-21.0.2`.
+
+If you use asdf, install and activate the required Java version:
+
+```bash
+asdf plugin add java
+asdf install java graalvm-community-21.0.2
+asdf install
+```
+
 ## Create a Build Scan®
 
 Follow these simple steps to create and publish a Build Scan® on [scans.gradle.com][scans.gradle.com].
